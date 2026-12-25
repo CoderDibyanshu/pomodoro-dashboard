@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pomodoro Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div>
+        <h1>Pomodoro Dashboard</h1>
+        <p class="subtitle">Focus sessions, task queue, and weekly analytics</p>
+      </div>
+      <div class="header-actions">
+        <button id="btn-export" type="button">Export JSON</button>
+        <button id="btn-theme" type="button">Theme</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card timer-card">
+        <div class="mode-tabs" role="tablist">
+          <button data-mode="focus" class="tab active" type="button">Focus</button>
+          <button data-mode="shortBreak" class="tab" type="button">Short Break</button>
+          <button data-mode="longBreak" class="tab" type="button">Long Break</button>
+        </div>
+
+        <div class="ring-wrap">
+          <svg width="240" height="240" viewBox="0 0 240 240" class="ring">
+            <circle cx="120" cy="120" r="106" class="ring-track" />
+            <circle id="ring-progress" cx="120" cy="120" r="106" class="ring-fill" />
+          </svg>
+          <div class="time-center">
+            <div id="clock" class="clock">25:00</div>
+            <div id="active-task-label" class="active-label">No task selected</div>
+          </div>
+        </div>
+
+        <div class="timer-actions">
+          <button id="btn-toggle" type="button" class="primary">Start</button>
+          <button id="btn-reset" type="button">Reset</button>
+          <button id="btn-skip" type="button">Skip</button>
+        </div>
+
+        <div class="settings-row">
+          <label>Focus (m) <input id="set-focus" type="number" min="1" max="120" /></label>
+          <label>Short (m) <input id="set-short" type="number" min="1" max="60" /></label>
+          <label>Long (m) <input id="set-long" type="number" min="1" max="60" /></label>
+          <label class="checkbox"><input id="set-sound" type="checkbox" /> Sound</label>
+          <label class="checkbox"><input id="set-auto" type="checkbox" /> Auto-start</label>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section class="card">
+          <h2>Today's Progress</h2>
+          <div id="stats-summary" class="stats-summary"></div>
+          <div id="week-chart" class="week-chart" aria-label="7-day focus minutes chart"></div>
+        </section>
+
+        <section class="card">
+          <h2>Task Queue</h2>
+          <form id="task-form" class="task-form">
+            <input id="task-input" type="text" placeholder="Add a focus task..." maxlength="80" required />
+            <button type="submit" class="primary">Add</button>
+          </form>
+          <ul id="task-list" class="task-list"></ul>
+        </section>
+      </aside>
+    </div>
+
+    <p class="shortcuts">Shortcuts: <kbd>Space</kbd> Start/Pause · <kbd>R</kbd> Reset · <kbd>1</kbd>/<kbd>2</kbd>/<kbd>3</kbd> Modes</p>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/timer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
